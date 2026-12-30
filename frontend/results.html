@@ -22,7 +22,7 @@
       <div id="emptyState" class="empty-state d-none"><div class="empty-state-icon"><i class="bi bi-file-earmark-x"></i></div><h1>No analysis to show yet</h1><p>Start by submitting a project request. Your results will appear here in this browser session.</p><a class="btn btn-primary" href="dashboard.html">Analyse a request <i class="bi bi-arrow-right ms-2"></i></a></div>
       <div id="resultsContent" class="d-none">
         <div class="app-breadcrumb no-print"><a href="index.html">Home</a><i class="bi bi-chevron-right"></i><a href="dashboard.html">Analyse request</a><i class="bi bi-chevron-right"></i><span>Results</span></div>
-        <div class="results-header no-print"><div><span class="section-kicker">YOUR ANALYSIS</span><h1>Let’s get everyone <span>on the same page.</span></h1><p>Review the findings, refine your brief, and decide what to clarify next.</p></div><div class="results-actions"><button class="btn btn-outline-secondary" id="copyRequestBtn"><i class="bi bi-copy me-2"></i>Copy request</button><button class="btn btn-outline-secondary" id="printBtn"><i class="bi bi-printer me-2"></i>Print brief</button></div></div>
+        <div class="results-header no-print"><div><span class="section-kicker">YOUR ANALYSIS</span><h1>Let’s get everyone <span>on the same page.</span></h1><p>Review the findings, refine your brief, and decide what to clarify next.</p></div><div class="results-actions"><button class="btn btn-outline-secondary" id="copyRequestBtn"><i class="bi bi-copy me-2"></i>Copy request</button><button class="btn btn-outline-secondary" id="saveBriefBtn"><i class="bi bi-bookmark-check me-2"></i>Save brief</button><button class="btn btn-outline-secondary" id="printBtn"><i class="bi bi-printer me-2"></i>Print brief</button></div></div>
         <section class="original-request-panel"><div class="original-request-icon"><i class="bi bi-chat-left-text"></i></div><div class="original-request-content"><span>ORIGINAL REQUEST</span><p id="originalRequest"></p></div></section>
         <div class="analysis-grid">
           <section class="analysis-card confirmed-card"><div class="analysis-card-heading"><div class="analysis-heading-icon"><i class="bi bi-check-lg"></i></div><div><h2>Confirmed requirements</h2><p>Details clearly stated in the request</p></div><span class="result-count" id="confirmedCount">0</span></div><ul id="confirmedList" class="insight-list"></ul><div id="confirmedEmpty" class="list-empty d-none">No confirmed requirements were returned.</div></section>
@@ -54,6 +54,7 @@
   </main>
   <footer class="results-footer no-print"><div class="container"><span>BriefReady — Better beginnings for better projects.</span><a href="dashboard.html">Start another analysis <i class="bi bi-arrow-right ms-1"></i></a></div></footer>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/api.js"></script>
   <script src="js/results.js"></script>
 </body>
 </html>
