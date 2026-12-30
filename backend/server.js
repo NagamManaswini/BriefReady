@@ -58,9 +58,23 @@ app.get('/api/health', (req, res) => {
     status: 'ok',
     service: 'BriefReady Backend API',
     database: dbStates[mongoose.connection.readyState] || 'unknown',
+    databaseConfigured: Boolean(process.env.MONGODB_URI && process.env.MONGODB_URI.trim()),
     timestamp: new Date().toISOString(),
   });
 });
+
+// Ensure MongoDB connection lazily for /api/briefs routes (serverless-safe for Vercel)
+// Keeps /api/analyze working cleanly even if MongoDB is unavailable.
+const ensureDbConnection = async (req, res, next) => {
+  try {
+    await connectDB();
+    return next();
+  } catch (error) {
+    return next(error);
+  }
+};
+
+app.use('/api/briefs', ensureDbConnection);
 
 // Mount API routes
 app.use('/api', analysisRoutes);

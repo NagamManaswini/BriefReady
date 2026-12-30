@@ -3,14 +3,23 @@
 window.BriefReadyAPI = (function () {
   var DEFAULT_API_BASE = "http://localhost:3000/api";
   var API_BASE_URL = (function resolveApiBase() {
-    if (
-      window.location &&
-      (window.location.protocol === "http:" || window.location.protocol === "https:") &&
-      window.location.port === "3000"
-    ) {
-      return window.location.origin + "/api";
+    if (!window.location) return DEFAULT_API_BASE;
+    var protocol = window.location.protocol;
+    var hostname = window.location.hostname;
+    var port = window.location.port;
+
+    if (protocol === "file:") {
+      return DEFAULT_API_BASE;
     }
-    return DEFAULT_API_BASE;
+
+    // Separate local static server (e.g. Live Server on :5500) -> local backend on :3000
+    var isLocalHost = hostname === "localhost" || hostname === "127.0.0.1";
+    if (isLocalHost && port && port !== "3000") {
+      return DEFAULT_API_BASE;
+    }
+
+    // Deployed (Vercel / custom domain) or served directly from Express (:3000)
+    return window.location.origin + "/api";
   }());
 
   var API_TIMEOUT_MS = 30000;
