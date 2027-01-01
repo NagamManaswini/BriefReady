@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="en">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,41 +9,90 @@
   <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
   <link href="css/style.css" rel="stylesheet">
 </head>
+
 <body class="app-page">
   <nav class="navbar navbar-expand-lg navbar-light bg-white site-nav">
-    <div class="container"><a class="navbar-brand brand-lockup" href="index.html"><span class="brand-mark"><i class="bi bi-layers-half"></i></span>Brief<span>Ready</span></a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#appNav" aria-controls="appNav" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="appNav"><ul class="navbar-nav ms-auto align-items-lg-center"><li class="nav-item"><a class="nav-link" href="index.html#features">Features</a></li><li class="nav-item"><a class="nav-link" href="index.html#how-it-works">How it works</a></li><li class="nav-item ms-lg-3"><a class="nav-link nav-back" href="index.html"><i class="bi bi-arrow-left me-1"></i> Back to home</a></li></ul></div></div>
+    <div class="container"><a class="navbar-brand brand-lockup" href="index.html"><span class="brand-mark"><i
+            class="bi bi-layers-half"></i></span>Brief<span>Ready</span></a><button class="navbar-toggler" type="button"
+        data-bs-toggle="collapse" data-bs-target="#appNav" aria-controls="appNav" aria-expanded="false"
+        aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+      <div class="collapse navbar-collapse" id="appNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item"><a class="nav-link" href="index.html#features">Features</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html#how-it-works">How it works</a></li>
+          <li class="nav-item ms-lg-3"><a class="nav-link nav-back" href="index.html"><i
+                class="bi bi-arrow-left me-1"></i> Back to home</a></li>
+        </ul>
+      </div>
+    </div>
   </nav>
   <main class="app-main">
     <div class="container">
-      <div class="app-breadcrumb"><a href="index.html">Home</a><i class="bi bi-chevron-right"></i><span>Analyse request</span></div>
-      <div class="dashboard-heading"><div><span class="section-kicker">PROJECT CLARITY STARTS HERE</span><h1>What are you working on?</h1><p>Paste a project request below. We’ll help you identify what’s clear and what needs a conversation.</p></div><div class="privacy-note"><i class="bi bi-shield-check"></i><span>Results are kept in this browser tab.</span></div></div>
+      <div class="app-breadcrumb"><a href="index.html">Home</a><i class="bi bi-chevron-right"></i><span>Analyse
+          request</span></div>
+      <div class="dashboard-heading">
+        <div><span class="section-kicker">PROJECT CLARITY STARTS HERE</span>
+          <h1>What are you working on?</h1>
+          <p>Paste a project request below. We’ll help you identify what’s clear and what needs a conversation.</p>
+        </div>
+        <div class="privacy-note"><i class="bi bi-shield-check"></i></div>
+      </div>
       <div class="row g-4 align-items-start">
         <div class="col-lg-8">
           <form id="analysisForm" class="request-card" novalidate>
-            <div class="request-card-head"><div><span class="card-step">01</span><h2>Project request</h2></div><span class="required-label">Required</span></div>
+            <div class="request-card-head">
+              <div><span class="card-step">01</span>
+                <h2>Project request</h2>
+              </div><span class="required-label">Required</span>
+            </div>
             <label for="requestText" class="form-label">Describe the project in your own words</label>
-            <textarea id="requestText" class="form-control request-textarea" maxlength="5000" placeholder="For example: Build a modern website quickly with product details and a contact page." aria-describedby="requestHelp charCount errorMessage" required></textarea>
-            <div class="textarea-meta"><span id="requestHelp">Include any context, goals, or details you already have.</span><span id="charCount">0 / 5000</span></div>
+            <textarea id="requestText" class="form-control request-textarea" maxlength="5000"
+              placeholder="For example: Build a modern website quickly with product details and a contact page."
+              aria-describedby="requestHelp charCount errorMessage" required></textarea>
+            <div class="textarea-meta"><span id="requestHelp">Include any context, goals, or details you already
+                have.</span><span id="charCount">0 / 5000</span></div>
             <div id="errorMessage" class="alert alert-danger d-none mt-3" role="alert"></div>
-            <div class="request-tools"><button type="button" class="text-action" id="exampleBtn"><i class="bi bi-lightbulb"></i> Use example request</button><button type="button" class="text-action text-muted-action" id="clearBtn"><i class="bi bi-trash3"></i> Clear</button></div>
-            <div class="request-submit-row"><span class="submit-hint"><i class="bi bi-info-circle"></i> Analysis requires a connection to the BriefReady API.</span><button type="submit" class="btn btn-primary btn-lg" id="analyseBtn" aria-live="polite" aria-busy="false"><span class="button-label">Analyse request</span><span class="button-loading d-none"><span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>Analysing…</span><i class="bi bi-arrow-right ms-2"></i></button></div>
+            <div class="request-tools"><button type="button" class="text-action" id="exampleBtn"><i
+                  class="bi bi-lightbulb"></i> Use example request</button><button type="button"
+                class="text-action text-muted-action" id="clearBtn"><i class="bi bi-trash3"></i> Clear</button></div>
+            <div class="request-submit-row"><span class="submit-hint"><i class="bi bi-info-circle"></i> Analysis
+                requires a connection to the BriefReady API.</span><button type="submit" class="btn btn-primary btn-lg"
+                id="analyseBtn" aria-live="polite" aria-busy="false"><span class="button-label">Analyse
+                  request</span><span class="button-loading d-none"><span class="spinner-border spinner-border-sm me-2"
+                    aria-hidden="true"></span>Analysing…</span><i class="bi bi-arrow-right ms-2"></i></button></div>
           </form>
         </div>
         <aside class="col-lg-4">
-          <div class="side-card"><div class="side-card-icon"><i class="bi bi-stars"></i></div><h3>What you’ll get</h3><ul class="benefit-list"><li><i class="bi bi-check-circle"></i><span>Confirmed and unclear requirements</span></li><li><i class="bi bi-check-circle"></i><span>Missing details and vague terms</span></li><li><i class="bi bi-check-circle"></i><span>An editable project brief</span></li><li><i class="bi bi-check-circle"></i><span>Deliverables and prioritized questions</span></li></ul><div class="side-divider"></div><p class="side-footnote"><i class="bi bi-clock"></i> Usually takes less than a minute once connected.</p></div>
-          <div class="tip-card"><i class="bi bi-chat-square-quote"></i><p><strong>A useful tip</strong><br>Don’t worry about writing a perfect brief. Start with what you know; the open questions are part of the process.</p></div>
+          <div class="side-card">
+            <div class="side-card-icon"><i class="bi bi-stars"></i></div>
+            <h3>What you’ll get</h3>
+            <ul class="benefit-list">
+              <li><i class="bi bi-check-circle"></i><span>Confirmed and unclear requirements</span></li>
+              <li><i class="bi bi-check-circle"></i><span>Missing details and vague terms</span></li>
+              <li><i class="bi bi-check-circle"></i><span>An editable project brief</span></li>
+              <li><i class="bi bi-check-circle"></i><span>Deliverables and prioritized questions</span></li>
+            </ul>
+            <div class="side-divider"></div>
+            <p class="side-footnote"><i class="bi bi-clock"></i> Usually takes less than a minute once connected.</p>
+          </div>
+          <div class="tip-card"><i class="bi bi-chat-square-quote"></i>
+            <p><strong>A useful tip</strong><br>Don’t worry about writing a perfect brief. Start with what you know; the
+              open questions are part of the process.</p>
+          </div>
         </aside>
       </div>
-      <div class="dashboard-bottom-note"><i class="bi bi-lock"></i> Your analysis is held in session storage for this browser tab only.</div>
     </div>
   </main>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="js/api.js"></script>
   <script src="js/dashboard.js"></script>
 </body>
+
 </html>
